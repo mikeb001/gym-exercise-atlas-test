@@ -427,7 +427,18 @@ function scene(ex,detailed=true){
 function toggleMotion(btn){const m=btn.closest('.motionStudy');m.classList.toggle('paused');btn.textContent=m.classList.contains('paused')?'▶ Play':'❚❚ Pause'}
 function slowMotion(btn){const m=btn.closest('.motionStudy');m.classList.toggle('slow');btn.textContent=m.classList.contains('slow')?'1× Normal':'0.5× Slow'}
 
-function render(){let q=search.value.toLowerCase().trim();let list=exercises.filter(e=>(active==='All'||e.body===active)&&(!q||\`\${e.name} \${e.body} \${e.muscle} \${e.equipment}\`.toLowerCase().includes(q)));count.textContent=\`\${list.length} exercise\${list.length===1?'':'s'}\`;grid.innerHTML=list.length?list.map(e=>\`<article class="card libraryCard" onclick="openEx(\${e.id})"><div class="libraryCardHead"><span class="label">\${e.body}</span><span class="libraryEquipment">\${e.equipment}</span></div><div class="cardbody"><h3>\${e.name}</h3><div class="meta">\${e.muscle}</div><div class="tags"><span class="tag">\${e.level}</span></div><button type="button" class="libraryViewBtn" onclick="event.stopPropagation();openMnsVideo(\${e.id})" aria-label="View video tutorial for \${e.name}">▶ View Video</button></div></article>\`).join(''):\`<div style="grid-column:1/-1" class="emptyPlan">No exercises match those filters.</div>\`}
+function render(){
+  let q=search.value.toLowerCase().trim();
+  let list=exercises.filter(e=>(active==='All'||e.body===active)&&(!q||(e.name+' '+e.body+' '+e.muscle+' '+e.equipment).toLowerCase().includes(q)));
+  count.textContent=list.length+' exercise'+(list.length===1?'':'s');
+  grid.innerHTML=list.length?list.map(e=>
+    '<article class="card libraryCard" onclick="openEx('+e.id+')">'+
+      '<div class="libraryCardHead"><span class="label">'+e.body+'</span><span class="libraryEquipment">'+e.equipment+'</span></div>'+
+      '<div class="cardbody"><h3>'+e.name+'</h3><div class="meta">'+e.muscle+'</div>'+
+      '<div class="tags"><span class="tag">'+e.level+'</span></div>'+
+      '<button type="button" class="libraryViewBtn" onclick="event.stopPropagation();openMnsVideo('+e.id+')" aria-label="View video tutorial for '+e.name+'">▶ View Video</button></div></article>'
+  ).join(''):'<div style="grid-column:1/-1" class="emptyPlan">No exercises match those filters.</div>';
+}
 function setBody(b){active=b;drawFilters();render()}
 function openMnsVideo(id){
   const e=exercises.find(x=>x.id===id);
