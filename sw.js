@@ -1,4 +1,4 @@
-const CACHE = 'gym-atlas-v25';;
+const CACHE = 'gym-atlas-v26';;
 const APP = './';
 const ASSETS = [
   './',
